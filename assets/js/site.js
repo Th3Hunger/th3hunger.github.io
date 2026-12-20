@@ -222,6 +222,9 @@
   if (flt) {
     var cards = Array.prototype.slice.call(d.querySelectorAll("#posts .card"));
     var noposts = $("noposts");
+    // long lists: show three rows first, the "show more" button reveals three more each time
+    var more = $("more"), grid = $("posts");
+    var step = Math.max(6, (grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 1) * 3), limit = step;
     var params = new URLSearchParams(location.search);
     var hasTag = function (t) { return cards.some(function (c) { return c.dataset.t.indexOf("|" + t + "|") > -1; }); };
     var fk = params.get("category") || "all", ft = params.get("tag");
@@ -242,8 +245,14 @@
       var shown = 0;
       cards.forEach(function (c) {
         var ok = (fk === "all" || c.dataset.k === fk) && (!ft || c.dataset.t.indexOf("|" + ft + "|") > -1);
-        c.hidden = !ok; if (ok) shown++;
+        if (ok) shown++;
+        c.hidden = !ok || shown > limit;
       });
+      if (more) {
+        var left = shown - limit;
+        more.hidden = left <= 0;
+        if (left > 0) more.textContent = "show more · " + left + " left";
+      }
       flt.querySelectorAll("button[data-k]").forEach(function (b) {
         var on = b.dataset.k === fk;
         b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
@@ -264,8 +273,10 @@
       if (!b) return;
       if (b.dataset.k) fk = b.dataset.k;
       else if (b.dataset.clearTag) ft = null;
+      limit = step;
       apply();
     });
+    if (more) more.addEventListener("click", function () { limit += step; apply(); });
     apply();
     if ((params.get("tag") || params.get("category")) && main) main.scrollTop = Math.max(0, flt.offsetTop - 60);
   }

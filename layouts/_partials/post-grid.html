@@ -1,4 +1,4 @@
-{{- /* Filter row (all | technical | research | personal) + posts grid.
+{{- /* Filter row (all | technical | research | personal) + posts grid + "show more" for long lists.
      Filtering is client-side and mirrored to ?category=…  Tag links (?tag=…) add a removable #tag pill. */ -}}
 {{- $pages := . -}}
 {{- if $pages }}
@@ -13,6 +13,7 @@
   {{ partial "post-card.html" . }}
   {{- end }}
 </div>
+<button type="button" class="more" id="more" hidden>show more</button>
 <div class="empty" id="noposts" hidden>no posts match — clear a filter</div>
 {{- else }}
 <div class="empty" style="margin-top:clamp(32px,4vw,56px)">no posts yet</div>

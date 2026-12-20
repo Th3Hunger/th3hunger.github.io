@@ -1,0 +1,10 @@
+{{- /* Photos are cropped a little below the middle, because the subject of a photo usually sits low
+     (the same "center 55%" the CSS uses for pictures loaded from a URL).
+     Hugo can only crop around named anchors, so this trims a strip off the top first: a centred crop
+     of what is left then lands at 55%. Input: img, and rw / rh for the target shape (21 and 9, 16 and 9). */ -}}
+{{- $img := .img -}}
+{{- $surplus := sub $img.Height (div (mul $img.Width .rh) .rw) -}}
+{{- if gt $surplus 9 -}}
+  {{- $img = $img.Crop (printf "%dx%d Bottom q96" $img.Width (sub $img.Height (div $surplus 10))) -}}
+{{- end -}}
+{{- return $img -}}

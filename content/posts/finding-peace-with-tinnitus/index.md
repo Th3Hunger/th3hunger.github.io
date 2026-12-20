@@ -4,8 +4,8 @@ date: 2024-11-23
 category: personal
 tags: [health, tinnitus]
 description: "The ups and downs of my tinnitus journey, the strategies that helped me regain control, and the lessons I learned along the way."
-# header image (the one the old site used) + its source
-cover: "https://img.freepik.com/premium-photo/there-is-man-sitting-dark-room-with-window-generative-ai_1034973-12687.jpg"
+# header image: cover.jpg in this folder (the one the old site used) + its source
+cover: "cover.jpg"
 coverAlt: "A man sitting alone on the floor of a dark room, light coming through a window"
 coverCredit: "image: [freepik](https://img.freepik.com/premium-photo/there-is-man-sitting-dark-room-with-window-generative-ai_1034973-12687.jpg)"
 # old addresses keep working

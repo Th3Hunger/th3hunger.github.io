@@ -9,6 +9,7 @@ hugo new content posts/my-post-name     # creates content/posts/my-post-name/ind
 ```
 
 - Put images next to `index.md` in the same folder and use `![caption](image.png)`.
+- Header picture (optional): put it in the same folder and add `cover: picture.jpg` to the front matter (plus `coverAlt` and `coverCredit` if you like). It shows under the title and on the post's card. Posts without `cover` get a text-only card.
 - `category` must be `technical`, `research` or `personal`. Anything else stops the build.
 - New posts start as `draft: true`. Set it to `false` (or delete the line) to publish.
 - The URL is the folder name: `/blog/my-post-name/`.

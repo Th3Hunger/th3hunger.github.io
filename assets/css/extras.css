@@ -38,6 +38,15 @@ body:not(.nofiles) .sb{color:var(--text);background:var(--border)}
 .foot .m:first-child{white-space:normal}
 .meta .m{color:var(--text-muted)}
 .view>.lead+.flt{margin-top:clamp(24px,3vw,40px)}
+/* picture on a post card (front matter: cover): edge to edge above the text, 16:9.
+   The negative margins undo the card's own padding (18px 20px in design/site.css). */
+.card.pic{overflow:hidden}
+.card .thumb{display:block;flex:none;margin:-18px -20px 6px;aspect-ratio:16/9;overflow:hidden;background:var(--sidebar);border-bottom:1px solid var(--border)}
+.card .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+/* "show more" under a long post list (the script shows it once there are more than three rows) */
+.more{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:var(--gap-card);padding:10px 16px;text-align:center;cursor:pointer;border:1px dashed var(--border-strong);border-radius:var(--radius-lg);font:500 var(--fs-meta) var(--font-mono);color:var(--text-muted)}
+.more:hover{color:var(--accent);border-color:var(--accent)}
+.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* home hero: two-line headline, gradient highlight, blinking editor caret, link row */
 .hero .lnk{margin-top:18px;display:flex;gap:20px;flex-wrap:wrap;font:500 14px var(--font-mono)}

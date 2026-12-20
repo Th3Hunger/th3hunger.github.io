@@ -1,0 +1,31 @@
+{{- /* Picture for a post card: the post's cover (front matter: cover), shown 16:9.
+     A photo in the post's folder is cropped at build time into small WebP files (480, 800, 1200px wide,
+     or the photo's own width if it is smaller), so 30 cards on a page stay light. A full URL is used as it is.
+     Returns false when the post has no cover: the card then stays text only. */ -}}
+{{- $out := false -}}
+{{- with .Params.cover -}}
+  {{- $src := . -}}
+  {{- if (urls.Parse $src).IsAbs -}}
+    {{- $out = dict "src" $src -}}
+  {{- else -}}
+    {{- with $.Resources.Get $src -}}
+      {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+        {{- $img := . -}}
+        {{- $crop := partial "img-focus.html" (dict "img" $img "rw" 16 "rh" 9) -}}
+        {{- $widths := slice -}}
+        {{- range slice 480 800 1200 }}{{ if le . $img.Width }}{{ $widths = $widths | append . }}{{ end }}{{ end -}}
+        {{- if and (lt $img.Width 1200) (not (in $widths $img.Width)) }}{{ $widths = $widths | append $img.Width }}{{ end -}}
+        {{- $set := slice }}{{ $first := false -}}
+        {{- range $cw := $widths -}}
+          {{- $r := $crop.Fill (printf "%dx%d webp q80 Center" $cw (div (mul $cw 9) 16)) -}}
+          {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $cw) -}}
+          {{- if not $first }}{{ $first = $r }}{{ end -}}
+        {{- end -}}
+        {{- $out = dict "src" $first.RelPermalink "srcset" (delimit $set ", ") "w" $first.Width "h" $first.Height -}}
+      {{- else -}}
+        {{- $out = dict "src" .RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

@@ -10,12 +10,13 @@
     {{- $full = .RelPermalink }}{{ $src = .RelPermalink -}}
     {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
       {{- $img := . -}}
+      {{- $crop := partial "img-focus.html" (dict "img" $img "rw" 21 "rh" 9) -}}
       {{- $set := slice -}}
       {{- $widths := slice -}}
       {{- range slice 800 1200 1600 2400 }}{{ if le . $img.Width }}{{ $widths = $widths | append . }}{{ end }}{{ end -}}
       {{- if not $widths }}{{ $widths = slice $img.Width }}{{ end -}}
       {{- range $cw := $widths -}}
-        {{- $r := $img.Fill (printf "%dx%d webp q80 Center" $cw (div (mul $cw 9) 21)) -}}
+        {{- $r := $crop.Fill (printf "%dx%d webp q80 Center" $cw (div (mul $cw 9) 21)) -}}
         {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $cw) -}}
         {{- if or (eq $cw 1200) (not $w) }}{{ $src = $r.RelPermalink }}{{ $w = $r.Width }}{{ $h = $r.Height }}{{ end -}}
       {{- end -}}
