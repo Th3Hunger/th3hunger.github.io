@@ -1,0 +1,21 @@
+{{- /* ```cypher blocks. Hugo's highlighter (Chroma) has no Cypher lexer, so this colours the code itself,
+     using the same classes as every other language: keywords, strings, numbers, // comments,
+     node labels after ":" and relationship types inside [ ]. */ -}}
+{{- $keywords := slice "MATCH" "OPTIONAL" "WHERE" "RETURN" "WITH" "AS" "AND" "OR" "NOT" "XOR" "IN" "IS" "NULL" "TRUE" "FALSE" "CREATE" "MERGE" "SET" "DELETE" "DETACH" "REMOVE" "ORDER" "BY" "ASC" "DESC" "LIMIT" "SKIP" "DISTINCT" "UNWIND" "UNION" "ALL" "CALL" "YIELD" "ON" "CASE" "WHEN" "THEN" "ELSE" "END" "EXISTS" "CONTAINS" "STARTS" "ENDS" -}}
+{{- $prev := "" }}{{ $rel := false }}{{ $out := "" -}}
+{{- range findRE `//[^\n]*|'[^'\n]*'|"[^"\n]*"|[A-Za-z_][A-Za-z0-9_]*|[0-9]+|\s+|.` .Inner -}}
+  {{- $c := "" -}}
+  {{- if hasPrefix . "//" }}{{ $c = "c1" -}}
+  {{- else if or (hasPrefix . "'") (hasPrefix . "\"") }}{{ $c = "s" -}}
+  {{- else if findRE `^[0-9]` . }}{{ $c = "m" -}}
+  {{- else if findRE `^[A-Za-z_]` . -}}
+    {{- if eq $prev ":" }}{{ $c = cond $rel "nf" "nc" -}}
+    {{- else if in $keywords (upper .) }}{{ $c = "k" }}{{ end -}}
+  {{- else if findRE `^\S` . }}{{ $c = "p" -}}
+    {{- if eq . "[" }}{{ $rel = true }}{{ else if eq . "]" }}{{ $rel = false }}{{ end -}}
+  {{- end -}}
+  {{- $t := htmlEscape . -}}
+  {{- if $c }}{{ $t = printf `<span class="%s">%s</span>` $c $t }}{{ end -}}
+  {{- $out = print $out $t }}{{ $prev = . -}}
+{{- end -}}
+<div class="code" data-lang="{{ .Type }}"{{ with .Attributes.title }} data-title="{{ . }}"{{ end }}><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cypher" data-lang="cypher">{{ $out | safeHTML }}</code></pre></div></div>
