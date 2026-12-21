@@ -3,6 +3,17 @@
      per-page parts: tab names, title and meta line. Positions match the design's layout.
      Font metrics (Geist): ascent 1.005em, descent .295em, so baselines are computed, not guessed. */ -}}
 {{- if eq .Kind "404" }}{{ return false }}{{ end -}}
+{{- /* A post with its own cover picture is shared with that picture (JPEG, so it stays small enough
+     for WhatsApp). Everything else gets the title image below. */ -}}
+{{- $cover := false -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- with .Params.cover }}{{ if not (urls.Parse .).IsAbs }}{{ with $.Resources.Get . -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+      {{- $cover = (partial "img-focus.html" (dict "img" . "rw" 1200 "rh" 630)).Fill "1200x630 jpg q82 Center" -}}
+    {{- end -}}
+  {{- end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if $cover }}{{ return $cover }}{{ end -}}
 {{- $fTitle := resources.Get "og/Geist-SemiBold.ttf" -}}
 {{- $fTab := resources.Get "og/GeistMono-Medium.ttf" -}}
 {{- $fMeta := resources.Get "og/GeistMono-Regular.ttf" -}}
