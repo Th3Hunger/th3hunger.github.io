@@ -70,7 +70,11 @@ body:not(.nofiles) .sb{color:var(--text);background:var(--border)}
 .body li>ul,.body li>ol,.body li>p+p{margin-top:6px}
 .body li:has(>input[type="checkbox"]){list-style:none;margin-left:-20px}
 .body input[type="checkbox"]{accent-color:var(--accent);margin-right:8px;vertical-align:-1px}
-.body blockquote{padding-left:16px;border-left:2px solid var(--border-strong);color:var(--text-muted)}
+.body blockquote{position:relative;overflow:hidden;padding:24px 28px 22px;border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface);color:var(--text);font-size:1.18em;font-weight:500;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
+.body blockquote::before{content:"\201D";position:absolute;right:20px;top:14px;font:700 130px/1 Georgia,serif;color:var(--accent);opacity:.16;pointer-events:none}
+.body blockquote>*{position:relative}
+.body blockquote cite{font:13px var(--font-mono);letter-spacing:0;color:var(--text-faint)}
+@media(max-width:640px){.body blockquote{padding:20px 20px 18px}.body blockquote::before{right:14px;top:10px;font-size:90px}}
 .body blockquote>*+*{margin-top:12px}
 .body hr{border:0;border-top:1px solid var(--border)}
 .body img{max-width:100%}

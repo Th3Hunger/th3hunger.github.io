@@ -21,7 +21,10 @@ This leaves us with a difficult problem. We have thousands of findings, but no c
 
 Back in 2015, Microsoft's John Lambert captured the underlying problem:
 
-> "Defenders think in lists. Attackers think in graphs. As long as this is true, attackers win."
+> Defenders think in lists. Attackers think in graphs.\
+> As long as this is true, attackers win.
+>
+> <cite>John Lambert, Microsoft, 2015</cite>
 
 This brings us to the central question of my research:
 
@@ -552,7 +555,7 @@ An answer in text is not enough for a rule, however. The model therefore asks th
 
 Finally, the model submits the rule to the Finding Validator, which looks up every object of the rule in the knowledge graph. If an object does not exist, or the rule uses a concept the ontology does not allow, the validator rejects the rule and returns the reason. The model then revises the rule and submits it again. A finding whose rule is never accepted does not enter the attack graph.
 
-Two more steps in Figure 5 rely on Jev <a href="#ref-8">[8]</a>, a small model that answers a yes-or-no question with a probability, which we compare against a fixed threshold. Figure 6 shows how it scores two findings from our evaluation.
+Two more steps in Figure 5 rely on Jev <a href="#ref-8">[8]</a>, a decision model that answers a yes-or-no question with a probability, which we compare against a fixed threshold. Figure 6 shows how it scores two findings from our evaluation.
 
 <figure>
 <svg class="ont-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 334" width="100%" role="img" aria-labelledby="jev-title">
@@ -767,9 +770,9 @@ The resulting attack graph shows potential attack paths from the public Internet
 
 ## Evaluation
 
-We evaluated our approach using AgentCyberRange <a href="#ref-10">[10]</a>, an open benchmark of enterprise-like cyber environments with documented attack chains. We assessed seven hosts using twelve security assessment tools, including Nessus, Trivy, Lynis and Nmap. The resulting dataset contains 1,696 findings.
+We evaluated our approach using AgentCyberRange <a href="#ref-10">[10]</a>, an open benchmark of enterprise-like cyber environments with documented attack chains. We assessed seven hosts using twelve security assessment tools, including Nessus, Trivy, Lynis and Nmap. We parsed their output and built the knowledge graph from it, with facts about the environment and the reported vulnerabilities and misconfigurations. After merging duplicates, we ended up with **1,696 findings**.
 
-All 18 reference attack chains appear in the generated attack graph. Of these, 14 were fully reconstructed, while the remaining four each missed a precondition or postcondition because the scan data did not contain the fact behind it.
+The generated attack graph contains **all 18 reference attack chains**. We **fully reconstructed 14** of them. The other four were also found, but each one misses a precondition or postcondition, because the scan data did not contain the fact behind it.
 
 Figure 8 shows how these attack paths can be explored in our prototype.
 
@@ -778,26 +781,26 @@ Figure 8 shows how these attack paths can be explored in our prototype.
 <figcaption>fig.08 — From findings to attack graph, inspired by NodeZero <a href="#ref-9">[9]</a></figcaption>
 </figure>
 
-Of the 1,696 findings, only 66 appear on attack paths and enable further attack steps. This leaves the analyst with approximately 4% of the original findings to review. None of the findings from the reference attack chains were filtered out.
+Of the 1,696 findings, **only 66** appear on attack paths. This leaves the analyst with **approximately 4%** of the original findings to review. None of the findings from the reference attack chains were filtered out.
 
-However, false positives remain a challenge. Of these 66 findings, 18 belong to the reference attack chains, while the remaining 48 are potential false positives. Most originate from package vulnerability scanners, as our knowledge graph does not contain information about whether the vulnerable code of an installed package is reachable from the application.
+However, false positives remain a challenge. Of these 66 findings, 18 belong to the reference attack chains, while the remaining **48 are false positives**. Most originate from package vulnerability scanners, as our knowledge graph does not contain information about whether the vulnerable code of an installed package is reachable from the application.
 
-Processing the entire dataset took 50 minutes at a cost of \$31.29.
+Processing the entire dataset took **50 minutes** at a cost of **\$31.29**.
 
 These results demonstrate the feasibility of the approach. However, further evaluation across different environments and language models is needed to assess its reliability and generalizability.
 
 ## Conclusion
 
-In this post, we used an LLM to turn individual findings into attack rules and connected them into multi-step attack paths, without executing a single exploit. The resulting attack graph contains all 18 reference attack chains and narrows 1,696 findings down to 66, without losing a single finding from these chains. An analyst only has to review about 4% of the original findings. Still, four limitations remain.
+In this post, we used an LLM to turn individual findings into attack rules and connected them into multi-step attack paths, without executing a single exploit. The resulting attack graph contains **all 18 reference attack chains** and narrows **1,696 findings down to 66**, without losing a single finding from these chains. An analyst only has to review **about 4%** of the original findings. Still, four limitations remain.
 
 - **Runtime dependency and code reachability** are not checked. Installed packages may not be loaded, and vulnerable code may not be reachable. A runtime and code-level reachability analysis is needed as future work.
 - **Assessment data** may be incomplete, and the approach cannot tell. We need a way to measure whether the data is complete enough to run the approach on it.
 - **The attacker-state vocabulary** is limited, so capabilities outside the four dimensions cannot be represented. Next, we want to extend it using MITRE ATT&CK and support Active Directory.
 - **Risk prioritization** of attack paths is missing. Not all impacts are equal, because that depends on how critical the affected asset is. Ranking paths by their impact and the criticality of the asset is future work.
 
-One of my motivations is to make security easier to understand. A list of hundreds of technical findings does not tell anyone what an attacker could actually achieve. An attack graph is one way to solve this problem, because it shows how the weaknesses connect and where they could lead.
+One of my motivations is to **make security easier to understand**. A list of hundreds of technical findings does not tell anyone what an attacker could actually achieve. An attack graph is one way to solve this problem, because it shows how the weaknesses connect and where they could lead.
 
-The value of combining LLMs with symbolic AI lies in our ability to reason with the knowledge generated by the model without having to blindly trust its output. The ontology makes this knowledge explicit, allowing us to validate it, reason over it deterministically, and construct attack paths where every step is traceable.
+The value of combining LLMs with symbolic AI lies in our ability to reason with the knowledge generated by the model **without having to blindly trust its output**. The ontology makes this knowledge explicit, allowing us to validate it, reason over it deterministically, and construct attack paths where **every step is traceable**.
 
 ## References
 
