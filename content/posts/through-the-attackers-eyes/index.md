@@ -7,6 +7,7 @@ tags: [llm, attack-graphs, knowledge-graph, ontology]
 description: "How LLMs, an agent harness and an ontology-based knowledge graph can turn thousands of security findings into multi-step attack paths without executing a single exploit."
 cover: "cover.png"
 coverAlt: "A hooded figure looks at a long list of findings that turns into a graph of connected attack paths"
+draft: true                # hidden for now; delete this line to make the post visible again
 ---
 
 Running security scans against your infrastructure can produce thousands of weaknesses. Some are vulnerabilities, others are misconfigurations, exposed services, or weak credentials. This leaves security teams with a long list of weaknesses to investigate and prioritize.
@@ -785,7 +786,7 @@ Of the 1,696 findings, **only 66** appear on attack paths. This leaves the analy
 
 However, false positives remain a challenge. Of these 66 findings, 18 belong to the reference attack chains, while the remaining **48 are false positives**. Most originate from package vulnerability scanners, as our knowledge graph does not contain information about whether the vulnerable code of an installed package is reachable from the application.
 
-Processing the entire dataset took **50 minutes** at a cost of **\$31.29**.
+Processing the entire dataset took **50 minutes** at a cost of **\$31.29**, using DeepSeek V4 Pro and Claude Sonnet 5.
 
 These results demonstrate the feasibility of the approach. However, further evaluation across different environments and language models is needed to assess its reliability and generalizability.
 
